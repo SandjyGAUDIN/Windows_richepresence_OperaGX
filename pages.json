@@ -1,0 +1,549 @@
+[
+  {"sites": ["HTB Academy"], "pages": [
+    ["/.*/section", "Module : {module}", "Section {number} : {section}"],
+    ["/.*modules", "Parcourt les modules"],
+    ["/.*module/.+/.+", "Module : {module}", "Section {number} : {section}"],
+    ["/.*module/", "Découvre un module", "{module}"],
+    ["/.*paths?(/|$)", "Parcourt les parcours"],
+    ["/.*dashboard", "Sur son tableau de bord"],
+    ["/.*(certificates|exams?)", "Regarde les certifications"],
+    ["/.*badges", "Regarde ses badges"],
+    ["/?$", "Sur l'accueil"],
+    ["/", "Module : {module}", "Section {number} : {section}"]
+  ]},
+  {"sites": ["Hack The Box"], "pages": [
+    ["/machines/([^/]+)", "Machine : {1}", "S'entraîne au hacking"],
+    ["/machines", "Choisit une machine"],
+    ["/challenges/([^/]+)", "Challenge : {1}", "Résout un challenge"],
+    ["/challenges", "Choisit un challenge"],
+    ["/sherlocks/([^/]+)", "Sherlock : {1}", "Mène l'enquête"],
+    ["/sherlocks", "Choisit un Sherlock"],
+    ["/prolabs?/([^/]+)", "Dans un Pro Lab", "{1}"],
+    ["/prolabs?", "Parcourt les Pro Labs"],
+    ["/starting-point", "Starting Point", "Apprend les bases"],
+    ["/seasonal", "Joue la saison en cours"],
+    ["/tracks", "Parcourt les tracks"],
+    ["/fortress", "Parcourt les forteresses"],
+    ["/rankings", "Regarde le classement"],
+    ["/(home|dashboard)", "Sur son tableau de bord"],
+    ["/users?/", "Regarde un profil"]
+  ]},
+  {"sites": ["Fortinet"], "pages": [
+    ["docs\\.fortinet\\.com/.+", "Lit la documentation", "{title}"],
+    ["community\\.fortinet\\.com/.+", "Sur le forum Fortinet", "{title}"],
+    ["training\\.fortinet\\.com", "Suit une formation Fortinet"],
+    ["(www\\.)?fortiguard\\.com/(psirt|encyclopedia|threat)", "Étudie une menace", "{title}"],
+    ["(www\\.)?fortiguard\\.com", "Sur FortiGuard Labs"],
+    ["/blog/.+", "Lit le blog Fortinet", "{title}"],
+    ["/products", "Regarde les produits Fortinet"],
+    ["support\\.fortinet\\.com", "Sur le support Fortinet"]
+  ]},
+  {"sites": ["YouTube"], "pages": [
+    ["/?$", "Choisit une vidéo"],
+    ["/results", "Cherche une vidéo"],
+    ["/feed/subscriptions", "Parcourt ses abonnements"],
+    ["/feed/history", "Dans son historique"],
+    ["/feed", "Parcourt YouTube"],
+    ["/playlist", "Regarde une playlist"],
+    ["/@[^/]+", "Sur une chaîne", "{title}"],
+    ["/shorts", "{title}", "Regarde un Short"],
+    ["studio\\.youtube\\.com", "Dans YouTube Studio"]
+  ]},
+  {"sites": ["YouTube Music"], "pages": [
+    ["/?$", "Choisit une musique"],
+    ["/search", "Cherche une musique"],
+    ["/playlist", "Parcourt une playlist"],
+    ["/library", "Dans sa bibliothèque"],
+    ["/(channel|browse)", "Découvre un artiste"]
+  ]},
+  {"sites": ["Twitch"], "pages": [
+    ["/?$", "Choisit un stream"],
+    ["/directory/category/([^/]+)", "Parcourt une catégorie", "{1}"],
+    ["/directory/following", "Parcourt ses chaînes suivies"],
+    ["/directory", "Parcourt les catégories"],
+    ["/search", "Cherche un stream"],
+    ["/videos/\\d+", "{title}", "Regarde une rediffusion"],
+    ["/[^/]+/clip/", "{title}", "Regarde un clip"],
+    ["dashboard\\.twitch\\.tv", "Gère son stream"],
+    ["/(settings|wallet|drops|subscriptions)", "Dans ses paramètres"],
+    ["/([^/]+)$", "Chaîne : {=1}", "Regarde un live"]
+  ]},
+  {"sites": ["Kick"], "pages": [
+    ["/?$", "Choisit un stream"],
+    ["/(browse|categor)", "Parcourt les catégories"],
+    ["/([^/]+)$", "Chaîne : {=1}", "Regarde un live"]
+  ]},
+  {"sites": ["Netflix", "Prime Video", "Disney+", "HBO Max", "Apple TV", "Paramount+", "Canal+", "TF1+", "M6+", "France TV", "Molotov", "Pluto TV", "Plex"], "pages": [
+    ["/(.*/)?(watch|play|player|video|videos|live|direct|episode)([/-]|$)", "{show|title}", "Regarde un film ou une série"],
+    ["/(.*/)?(search|recherche)", "Cherche quoi regarder"],
+    ["/(.*/)?(title|detail|movies?|series|show|film)", "Hésite devant une fiche", "{show|title}"],
+    ["/", "Choisit quoi regarder"]
+  ]},
+  {"sites": ["Crunchyroll", "ADN"], "pages": [
+    ["/(watch|video)/.*", "{title}", "Regarde un épisode"],
+    ["/series/.+", "Découvre un anime", "{title}"],
+    ["/(simulcast|videos|discover)", "Parcourt le catalogue"],
+    ["/search", "Cherche un anime"],
+    ["/?$", "Choisit un anime"]
+  ]},
+  {"sites": ["Dailymotion", "Vimeo", "Arte"], "pages": [
+    ["/(video|videos|\\d+)(/|$)", "{title}", "Regarde une vidéo"],
+    ["/search", "Cherche une vidéo"],
+    ["/?$", "Choisit une vidéo"]
+  ]},
+  {"sites": ["Spotify", "Deezer", "Apple Music", "SoundCloud"], "pages": [
+    ["/search", "Cherche une musique"],
+    ["/playlists?/", "Parcourt une playlist"],
+    ["/albums?/", "Découvre un album", "{title}"],
+    ["/artists?/", "Découvre un artiste", "{title}"],
+    ["/(collection|library|you)", "Dans sa bibliothèque"],
+    ["/(discover)?/?$", "Choisit une musique"]
+  ]},
+  {"sites": ["Bandcamp"], "pages": [
+    ["/album/", "Écoute un album", "{title}"],
+    ["/track/", "Écoute un morceau", "{title}"]
+  ]},
+  {"sites": ["Genius"], "pages": [
+    ["/.+-lyrics$", "Lit des paroles", "{title}"],
+    ["/artists/", "Découvre un artiste", "{title}"],
+    ["/search", "Cherche des paroles"]
+  ]},
+  {"sites": ["Shazam", "Last.fm"], "pages": [
+    ["/(song|track|music/.+/.+)", "Découvre un morceau", "{title}"],
+    ["/music/", "Découvre un artiste", "{title}"]
+  ]},
+  {"sites": ["Wikipédia"], "pages": [
+    ["/wiki/(Accueil_principal|Main_Page|Wikip)", "Sur l'accueil"],
+    ["/wiki/", "Lit un article", "{title}"]
+  ]},
+  {"sites": ["Fandom"], "pages": [
+    ["/wiki/.+", "Lit une page de wiki", "{title}"]
+  ]},
+  {"sites": ["Google"], "pages": [
+    ["/search", "Fait une recherche"],
+    ["/?$", "Va faire une recherche"]
+  ]},
+  {"sites": ["Bing", "DuckDuckGo", "Ecosia", "Qwant"], "pages": [
+    ["/chat", "Discute avec l'IA"],
+    ["/", "Fait une recherche"]
+  ]},
+  {"sites": ["GitHub"], "pages": [
+    ["/[^/]+/[^/]+/pull/", "Relit une pull request", "{repo}"],
+    ["/[^/]+/[^/]+/issues/\\d", "Lit une issue", "{repo}"],
+    ["/[^/]+/[^/]+/issues", "Parcourt les issues", "{repo}"],
+    ["/[^/]+/[^/]+/actions", "Regarde la CI", "{repo}"],
+    ["/[^/]+/[^/]+/(blob|edit)/", "Lit du code", "{repo}"],
+    ["/[^/]+/[^/]+/commits?", "Regarde les commits", "{repo}"],
+    ["/[^/]+/[^/]+/releases", "Regarde les versions", "{repo}"],
+    ["/[^/]+/[^/]+/settings", "Configure un dépôt"],
+    ["/(settings|login|sessions)", "Dans ses paramètres"],
+    ["/notifications", "Lit ses notifications"],
+    ["/(trending|explore)", "Explore GitHub"],
+    ["/search", "Cherche du code"],
+    ["/new$", "Crée un dépôt"],
+    ["/[^/]+/[^/]+", "Regarde un dépôt", "{repo}"],
+    ["/[^/]+$", "Regarde un profil"],
+    ["/?$", "Sur l'accueil"]
+  ]},
+  {"sites": ["GitLab"], "pages": [
+    ["/.+/merge_requests", "Relit une merge request"],
+    ["/.+/issues", "Regarde les issues"],
+    ["/.+/pipelines", "Regarde la CI"],
+    ["/.+/blob/", "Lit du code"],
+    ["/.+/.+", "Regarde un dépôt"]
+  ]},
+  {"sites": ["Stack Overflow"], "pages": [
+    ["/questions/\\d+", "Lit une question", "{title}"],
+    ["/questions/ask", "Pose une question"],
+    ["/questions", "Parcourt les questions"]
+  ]},
+  {"sites": ["MDN"], "pages": [
+    ["/docs/.+", "Lit la documentation", "{title}"],
+    ["/play", "Teste du code"]
+  ]},
+  {"sites": ["npm", "Modrinth", "CurseForge"], "pages": [
+    ["/package/(.+)", "Regarde un paquet", "{=1}"],
+    ["/(mod|minecraft/mc-mods)/([^/]+)", "Regarde un mod", "{2}"],
+    ["/(modpack|minecraft/modpacks)/([^/]+)", "Regarde un modpack", "{2}"],
+    ["/(shader|resourcepack|plugin|datapack|minecraft/[\\w-]+)/([^/]+)", "Regarde un projet", "{2}"],
+    ["/(mods|search|minecraft)", "Cherche dans le catalogue"]
+  ]},
+  {"sites": ["PyPI"], "pages": [
+    ["/project/([^/]+)", "Regarde un paquet", "{=1}"],
+    ["/search", "Cherche un paquet"]
+  ]},
+  {"sites": ["Docker Hub"], "pages": [
+    ["/_/([^/]+)", "Regarde une image Docker", "{=1}"],
+    ["/search", "Cherche une image Docker"],
+    ["/r/", "Regarde une image Docker"]
+  ]},
+  {"sites": ["LeetCode"], "pages": [
+    ["/problems/([^/]+)", "Résout un problème", "{1}"],
+    ["/problemset", "Choisit un problème"],
+    ["/contest", "Participe à un concours"]
+  ]},
+  {"sites": ["Codecademy", "OpenClassrooms", "Udemy", "Coursera", "Khan Academy"], "pages": [
+    ["/courses/\\d+", "{title}", "Suit un cours"],
+    ["/(course|courses|learn|lecture)/.+", "Suit un cours", "{title}"],
+    ["/.+/[aev]/", "Suit une leçon", "{title}"],
+    ["/search", "Cherche un cours"]
+  ]},
+  {"sites": ["CodePen", "Replit"], "pages": [
+    ["/[^/]+/pen/", "Code un pen"],
+    ["/@[^/]+/.+", "Code un projet"]
+  ]},
+  {"sites": ["Vercel"], "pages": [
+    ["/docs", "Lit la documentation"],
+    ["/.+/deployments", "Regarde ses déploiements"]
+  ]},
+  {"sites": ["Hugging Face"], "pages": [
+    ["/spaces/([^/]+/[^/]+)", "Essaie un Space", "{=1}"],
+    ["/datasets/([^/]+/[^/]+)", "Regarde un dataset"],
+    ["/(models|spaces|datasets)$", "Parcourt le catalogue"],
+    ["/papers", "Lit un article de recherche"],
+    ["/docs", "Lit la documentation"]
+  ]},
+  {"sites": ["Discord Developers"], "pages": [
+    ["/developers/docs", "Lit la documentation"],
+    ["/developers/applications", "Gère ses applis"]
+  ]},
+  {"sites": ["Reddit"], "pages": [
+    ["/r/([^/]+)/comments/", "Lit un post", "r/{=1}"],
+    ["/r/([^/]+)/submit", "Écrit un post"],
+    ["/r/([^/]+)", "Parcourt r/{=1}"],
+    ["/user/", "Regarde un profil"],
+    ["/search", "Fait une recherche"],
+    ["/(message|chat)", "Lit ses messages"],
+    ["/?$", "Parcourt son fil"]
+  ]},
+  {"sites": ["X", "Threads", "Bluesky", "Mastodon"], "pages": [
+    ["/home", "Parcourt son fil"],
+    ["/(explore|search)", "Explore les tendances"],
+    ["/notifications", "Lit ses notifications"],
+    ["/(messages|i/chat)", "Lit ses messages"],
+    ["/.+/(status|post)/", "Lit un post"],
+    ["/(settings|i/bookmarks|compose)", "Sur son compte"],
+    ["/.+", "Regarde un profil"],
+    ["/?$", "Parcourt son fil"]
+  ]},
+  {"sites": ["Instagram"], "pages": [
+    ["/direct", "Lit ses messages"],
+    ["/reels?", "Regarde des Reels"],
+    ["/stories", "Regarde des stories"],
+    ["/explore", "Explore Instagram"],
+    ["/p/", "Regarde une publication"],
+    ["/?$", "Parcourt son fil"],
+    ["/[^/]+$", "Regarde un profil"]
+  ]},
+  {"sites": ["TikTok"], "pages": [
+    ["/foryou|/?$", "Parcourt ses Pour toi"],
+    ["/.*live", "Regarde un live"],
+    ["/following", "Parcourt ses abonnements"],
+    ["/messages", "Lit ses messages"],
+    ["/@[^/]+/video", "Regarde une vidéo"],
+    ["/@", "Regarde un profil"],
+    ["/search", "Cherche une vidéo"]
+  ]},
+  {"sites": ["Facebook"], "pages": [
+    ["/marketplace", "Parcourt Marketplace"],
+    ["/watch|/reel", "Regarde des vidéos"],
+    ["/groups", "Dans un groupe"],
+    ["/events", "Regarde les événements"],
+    ["/gaming", "Sur Facebook Gaming"],
+    ["/messages", "Lit ses messages"],
+    ["/?$", "Parcourt son fil"]
+  ]},
+  {"sites": ["LinkedIn"], "pages": [
+    ["/jobs", "Regarde des offres d'emploi"],
+    ["/feed", "Parcourt son fil"],
+    ["/messaging", "Lit ses messages"],
+    ["/in/", "Regarde un profil"],
+    ["/learning", "Suit une formation"],
+    ["/company", "Regarde une entreprise"]
+  ]},
+  {"sites": ["Pinterest", "Tumblr", "Quora", "DeviantArt", "ArtStation", "Behance", "Unsplash", "Imgur", "Tenor", "GIPHY"], "pages": [
+    ["/search", "Cherche de l'inspiration"],
+    ["/(pin|artwork|gallery|photos|gifs?|view)/", "Regarde une création"],
+    ["/[^/]+/art/", "Regarde une création"],
+    ["/?$", "Cherche de l'inspiration"]
+  ]},
+  {"sites": ["Discord"], "pages": [
+    ["/channels/@me", "Discute en privé"],
+    ["/channels/", "Discute sur un serveur"],
+    ["/(shop|store)", "Dans la boutique"]
+  ]},
+  {"sites": ["WhatsApp", "Messenger", "Telegram", "Snapchat", "BeReal"], "pages": [
+    ["/", "Discute avec ses contacts"]
+  ]},
+  {"sites": ["Slack", "Microsoft Teams"], "pages": [
+    ["/", "Discute avec son équipe"]
+  ]},
+  {"sites": ["Zoom", "Google Meet"], "pages": [
+    ["/(wc|j|[a-z]{3}-[a-z]{4}-[a-z]{3})", "En réunion"],
+    ["/", "Prépare une réunion"]
+  ]},
+  {"sites": ["Gmail", "Outlook", "Proton Mail"], "pages": [
+    ["/", "Lit ses mails"]
+  ]},
+  {"sites": ["Google Docs"], "pages": [
+    ["/document/d/", "Écrit un document"],
+    ["/forms/", "Sur un formulaire"],
+    ["/", "Parcourt ses documents"]
+  ]},
+  {"sites": ["Google Sheets"], "pages": [
+    ["/spreadsheets/d/", "Travaille sur un tableur"],
+    ["/", "Parcourt ses tableurs"]
+  ]},
+  {"sites": ["Google Slides"], "pages": [
+    ["/presentation/d/", "Prépare une présentation"],
+    ["/", "Parcourt ses présentations"]
+  ]},
+  {"sites": ["Google Drive", "Dropbox", "MEGA"], "pages": [
+    ["/", "Range ses fichiers"]
+  ]},
+  {"sites": ["Google Photos"], "pages": [
+    ["/", "Regarde ses photos"]
+  ]},
+  {"sites": ["Google Maps"], "pages": [
+    ["/maps/dir", "Prépare un itinéraire"],
+    ["/", "Explore la carte"]
+  ]},
+  {"sites": ["Google Classroom"], "pages": [
+    ["/", "Regarde ses cours"]
+  ]},
+  {"sites": ["Google Agenda"], "pages": [
+    ["/", "Organise son planning"]
+  ]},
+  {"sites": ["Google Traduction", "DeepL"], "pages": [
+    ["/write", "Améliore un texte"],
+    ["/", "Traduit un texte"]
+  ]},
+  {"sites": ["Notion"], "pages": [
+    ["/", "Organise ses notes"]
+  ]},
+  {"sites": ["Trello"], "pages": [
+    ["/b/", "Sur un tableau"],
+    ["/c/", "Sur une carte"],
+    ["/", "Parcourt ses tableaux"]
+  ]},
+  {"sites": ["Canva"], "pages": [
+    ["/design/", "Crée un design"],
+    ["/templates", "Choisit un modèle"],
+    ["/", "Cherche une idée de design"]
+  ]},
+  {"sites": ["Figma"], "pages": [
+    ["/(design|file)/", "Dessine une maquette"],
+    ["/board/", "Sur un tableau FigJam"],
+    ["/proto/", "Teste un prototype"],
+    ["/community", "Parcourt la communauté"],
+    ["/files", "Parcourt ses fichiers"]
+  ]},
+  {"sites": ["Photopea"], "pages": [
+    ["/", "Retouche une image"]
+  ]},
+  {"sites": ["Pronote"], "pages": [
+    ["/", "Regarde sa scolarité"]
+  ]},
+  {"sites": ["Duolingo"], "pages": [
+    ["/lesson|/practice", "En pleine leçon"],
+    ["/learn", "Choisit une leçon"],
+    ["/leaderboard", "Regarde le classement"],
+    ["/shop", "Dans la boutique"],
+    ["/", "Apprend une langue"]
+  ]},
+  {"sites": ["Quizlet", "Kahoot!"], "pages": [
+    ["/\\d+/.*(learn|test|match|flash)", "Révise"],
+    ["/create", "Crée un quiz"],
+    ["/", "Révise"]
+  ]},
+  {"sites": ["ChatGPT", "Claude", "Gemini", "Copilot", "Perplexity", "Mistral", "DeepSeek", "Grok", "Character.AI"], "pages": [
+    ["/(code|codex)", "Code avec l'IA"],
+    ["/(images?|library|imagine)", "Crée des images"],
+    ["/(gpts|store|discover)", "Explore les assistants"],
+    ["/(c|g|chat|chats|app|search|a)/.+", "En pleine conversation"],
+    ["/", "Discute avec l'IA"]
+  ]},
+  {"sites": ["Midjourney"], "pages": [
+    ["/", "Crée des images"]
+  ]},
+  {"sites": ["Steam"], "pages": [
+    ["/app/\\d+/([^/]+)", "Regarde un jeu", "{1}"],
+    ["/app/", "Regarde un jeu", "{title}"],
+    ["/cart", "Regarde son panier"],
+    ["/wishlist", "Regarde sa liste de souhaits"],
+    ["/market", "Sur le marché Steam"],
+    ["/(sharedfiles|workshop)", "Parcourt le Workshop"],
+    ["/(id|profiles)/", "Regarde un profil"],
+    ["/search", "Cherche un jeu"],
+    ["/", "Parcourt la boutique"]
+  ]},
+  {"sites": ["Epic Games"], "pages": [
+    ["/(?:.*/)?p/([^/]+)", "Regarde un jeu", "{title}"],
+    ["/.*free-games", "Récupère un jeu gratuit"],
+    ["/.*(browse|store)", "Parcourt la boutique"]
+  ]},
+  {"sites": ["GOG"], "pages": [
+    ["/game/([^/]+)", "Regarde un jeu", "{title}"],
+    ["/games", "Parcourt la boutique"]
+  ]},
+  {"sites": ["itch.io"], "pages": [
+    ["[^/.]+\\.itch\\.io/.+", "Regarde un jeu", "{title}"],
+    ["/games", "Parcourt les jeux"],
+    ["/jams?", "Parcourt les game jams"]
+  ]},
+  {"sites": ["Instant Gaming", "SteamDB"], "pages": [
+    ["/(\\d+-|app/).*", "Regarde un jeu", "{title}"],
+    ["/(rechercher|search)", "Cherche un jeu"],
+    ["/sales", "Regarde les promos"]
+  ]},
+  {"sites": ["Roblox"], "pages": [
+    ["/games/\\d+/([^/]+)", "Regarde un jeu", "{1}"],
+    ["/(charts|discover|home)", "Choisit un jeu"],
+    ["/catalog", "Dans la boutique d'avatars"],
+    ["create\\.roblox\\.com", "Crée un jeu"],
+    ["/users", "Regarde un profil"]
+  ]},
+  {"sites": ["Minecraft", "PlayStation", "Xbox", "Nintendo", "Riot Games"], "pages": [
+    ["/(.*/)?(games?|jeux|product|concept)/.+", "Regarde un jeu", "{title}"],
+    ["/(.*/)?(article|news|actualites)/.+", "Lit une actu", "{title}"],
+    ["store\\.playstation\\.com", "Parcourt la boutique"]
+  ]},
+  {"sites": ["Nexus Mods"], "pages": [
+    ["/(?:games/)?([^/]+)/mods/\\d+", "Regarde un mod", "Jeu : {1}"],
+    ["/(?:games/)?([^/]+)(?:/mods)?$", "Cherche des mods", "Jeu : {1}"]
+  ]},
+  {"sites": ["OP.GG"], "pages": [
+    ["/(?:lol/)?champions/([^/]+)", "Étudie un champion", "{1}"],
+    ["/(?:lol/)?summoners", "Regarde ses stats"],
+    ["/(?:lol/)?champions", "Regarde la tier list"],
+    ["/valorant", "Regarde des stats Valorant"]
+  ]},
+  {"sites": ["Tracker Network"], "pages": [
+    ["/([^/]+)/profile", "Regarde ses stats", "Jeu : {1}"],
+    ["/([^/]+)/leaderboards", "Regarde le classement", "Jeu : {1}"]
+  ]},
+  {"sites": ["Chess.com", "Lichess"], "pages": [
+    ["/(puzzles|training)", "Résout des problèmes"],
+    ["/(analysis|study)", "Analyse une partie"],
+    ["/(learn|lessons|practice)", "Suit une leçon"],
+    ["/play/(computer|bot)", "Affronte un bot"],
+    ["/(play|game)", "En pleine partie"],
+    ["/(tv|watch|broadcast)", "Regarde une partie"],
+    ["/(member|@)", "Regarde un profil"],
+    ["/[\\w]{8,12}$", "En pleine partie"],
+    ["/?$", "Sur l'accueil"]
+  ]},
+  {"sites": ["GeoGuessr"], "pages": [
+    ["/(game|challenge|duels|battle-royale|multiplayer)", "En pleine partie"],
+    ["/", "Choisit une carte"]
+  ]},
+  {"sites": ["Poki"], "pages": [
+    ["/g/([^/]+)", "Joue à {1}"],
+    ["/", "Choisit un jeu"]
+  ]},
+  {"sites": ["Speedrun.com"], "pages": [
+    ["/([^/]+)$", "Regarde un classement", "{title}"]
+  ]},
+  {"sites": ["MyAnimeList", "AniList", "Nautiljon"], "pages": [
+    ["/animes?/.+", "Regarde un anime", "{title}"],
+    ["/mangas?/.+", "Regarde un manga", "{title}"],
+    ["/(animelist|mangalist|user|profile)", "Regarde une liste"],
+    ["/(top|season|search)", "Cherche quoi regarder"]
+  ]},
+  {"sites": ["MangaDex", "Manga Plus", "Webtoon", "Wattpad"], "pages": [
+    ["/(chapter|viewer)|/.+/viewer", "Lit un chapitre", "{title}"],
+    ["/(title|titles|story)/|/.+/list", "Découvre une série", "{title}"],
+    ["/\\d+-", "Lit un chapitre", "{title}"],
+    ["/?$", "Choisit quoi lire"]
+  ]},
+  {"sites": ["AlloCiné", "IMDb", "Letterboxd", "SensCritique", "Rotten Tomatoes"], "pages": [
+    ["/(film/fichefilm|title/|film/|m/)", "Regarde la fiche d'un film", "{title}"],
+    ["/(series/ficheserie|serie/|tv/)", "Regarde la fiche d'une série", "{title}"],
+    ["/(jeuvideo|livre|bd|album)/", "Regarde une fiche", "{title}"],
+    ["/(personne|name|actor|celebrity)", "Regarde une filmographie", "{title}"],
+    ["/seance", "Cherche une séance"]
+  ]},
+  {"sites": ["Jeuxvideo.com"], "pages": [
+    ["/forums/\\d+-", "Lit un topic", "{title}"],
+    ["/forums", "Parcourt les forums"],
+    ["/test/", "Lit un test", "{title}"],
+    ["/(news|articles|dossier|preview|wikis-soluce-astuces)/.+", "Lit un article", "{title}"],
+    ["/?$", "Parcourt les actus"]
+  ]},
+  {"sites": ["IGN", "Gamekult", "Numerama", "Frandroid", "Clubic", "Korben", "The Verge", "Le Monde", "Le Figaro", "Libération", "Le Parisien", "20 Minutes", "Franceinfo", "BFMTV", "HugoDécrypte", "BBC", "L'Équipe", "Medium"], "pages": [
+    ["/(.*/)?(search|recherche)", "Cherche un article"],
+    ["/(.*/)?(direct|live)/?", "Suit le direct"],
+    ["/.*[\\w%]+(-[\\w%]+){3,}|/.*/articles?/.+", "Lit un article", "{title}"],
+    ["/?$", "Parcourt les gros titres"],
+    ["/", "Parcourt l'actualité"]
+  ]},
+  {"sites": ["Flashscore"], "pages": [
+    ["/match", "Suit un match en direct"],
+    ["/(football|tennis|basket|hockey|handball|rugby)[^/]*", "Regarde les scores"],
+    ["/", "Regarde les scores"]
+  ]},
+  {"sites": ["Météo-France"], "pages": [
+    ["/previsions-meteo-france/([^/]+)", "Regarde les prévisions"],
+    ["/vigilance", "Regarde les vigilances"],
+    ["/", "Regarde la météo"]
+  ]},
+  {"sites": ["Speedtest"], "pages": [
+    ["/", "Teste sa connexion"]
+  ]},
+  {"sites": ["Internet Archive"], "pages": [
+    ["/details/", "Consulte une archive", "{title}"],
+    ["web\\.archive\\.org", "Remonte le temps", "Wayback Machine"]
+  ]},
+  {"sites": ["Amazon", "eBay", "AliExpress", "Temu", "Shein", "Vinted", "Cdiscount", "Fnac", "Darty", "Boulanger", "LDLC", "Back Market", "Zalando", "Nike", "IKEA", "Etsy"], "pages": [
+    ["/(.*/)?(cart|gp/cart|panier|basket|bag|checkout)", "Regarde son panier"],
+    ["/(.*/)?(orders?|commandes?|gp/css|account|compte|signin)", "Sur son compte"],
+    ["/(.*/)?(dp|gp/product|itm|item|items|p|t|listing|produit|a\\d+)[/-].*", "Regarde un produit"],
+    ["/(.*/)?(fiche|f-|ref/).*", "Regarde un produit"],
+    ["/(s|sch|search|recherche|catalog|w|wholesale)([/?.-].*)?$", "Cherche un produit"],
+    ["/?$", "Fait du lèche-vitrine"],
+    ["/", "Fait du shopping"]
+  ]},
+  {"sites": ["Leboncoin"], "pages": [
+    ["/(ad|vi)/", "Regarde une annonce"],
+    ["/(recherche|c/)", "Cherche une bonne affaire"],
+    ["/messages", "Lit ses messages"],
+    ["/deposer", "Dépose une annonce"]
+  ]},
+  {"sites": ["Dealabs"], "pages": [
+    ["/bons-plans/.+", "Regarde un bon plan", "{title}"],
+    ["/codes-promo", "Cherche un code promo"],
+    ["/", "Cherche des bons plans"]
+  ]},
+  {"sites": ["Uber Eats", "Deliveroo"], "pages": [
+    ["/(.*/)?(store|menu|restaurant)", "Lit le menu d'un restaurant"],
+    ["/(.*/)?(orders?|checkout)", "Passe commande"],
+    ["/", "Choisit un restaurant"]
+  ]},
+  {"sites": ["Marmiton"], "pages": [
+    ["/recettes/recette_", "Lit une recette", "{title}"],
+    ["/recettes", "Cherche une recette"]
+  ]},
+  {"sites": ["Airbnb", "Booking.com"], "pages": [
+    ["/(rooms|hotel)/", "Regarde un logement"],
+    ["/(s/|searchresults)", "Cherche un logement"],
+    ["/", "Rêve de vacances"]
+  ]},
+  {"sites": ["SNCF Connect", "BlaBlaCar"], "pages": [
+    ["/", "Prépare un trajet"]
+  ]},
+  {"sites": ["Patreon", "Ko-fi", "Kickstarter"], "pages": [
+    ["/projects/", "Regarde un projet", "{title}"],
+    ["/posts/", "Lit une publication"],
+    ["/", "Soutient des créateurs"]
+  ]},
+  {"sites": ["Opera"], "pages": [
+    ["/gx", "Admire Opera GX"],
+    ["addons\\.opera\\.com", "Cherche des extensions"]
+  ]},
+  {"sites": ["Portfolio de Sandjy Gaudin"], "pages": [
+    ["/[Pp]rojets/([^/]+)", "Regarde le projet {1}", "sandjygaudin.fr"],
+    ["/[Pp]rojets", "Parcourt les projets", "sandjygaudin.fr"],
+    ["/documents/.*CV", "Lit le CV", "sandjygaudin.fr"],
+    ["/", "Visite le portfolio", "sandjygaudin.fr"]
+  ]}
+]

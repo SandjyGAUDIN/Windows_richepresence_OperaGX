@@ -1,0 +1,6 @@
+# Configuration personnelle (contient ton Application ID)
+config.json
+
+# Python
+__pycache__/
+*.pyc
